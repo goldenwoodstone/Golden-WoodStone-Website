@@ -109,7 +109,9 @@ export function buildServicePages({ page, write, img, esc, projects, projectGrid
       ['Can you legalize an existing unpermitted suite?', 'Often — but it goes through a permit, and walls or ceilings may need to be opened so inspectors can verify framing, plumbing, wiring and fire separation. What standard applies depends on the house and its age. We will look in person and tell you straight.'],
       ['Do you handle the permit and inspections, or do I?', 'We do. Golden WoodStone files the City of London permit applications for our jobs and books the inspections. The rental licence is the owner\u2019s to hold, and we will walk you through what the City needs for it. Estimates are free and in person — call 226-504-0206.'],
     ],
+    projects: ['legal-basement-apartment-london'],
     related: [
+      { url: '/projects/legal-basement-apartment-london/', label: 'Case Study: Legal Basement Apartment in London', desc: 'Before, during and after — the full suite build in real photos.' },
       { url: '/articles/legal-basement-suites-london-ontario-egress-fire-separation-permits/', label: 'Legal Basement Suites: Egress, Fire Separation and Permits', desc: 'The deeper guide: what makes the suite itself legal, in the order we check it.' },
       { url: '/articles/egress-windows-london-basements-code-cutting-inspections/', label: 'Egress Windows in London Basements', desc: 'Code sizes, foundation cutting and window wells, explained plainly.' },
       { url: '/articles/basement-finishing-london-ontario-permits-egress-inspections/', label: 'Basement Finishing: Permits and Inspections', desc: 'The general basement rules first, before the suite-specific ones.' },

@@ -154,3 +154,21 @@
 .article-cta h2{font:normal clamp(28px,3.4vw,38px)/1.18 var(--serif);margin:0 0 12px}
 .article-cta p{color:#d0d9d5;margin:0 0 24px;max-width:560px}
 @media(max-width:650px){.article-cta{padding:28px}.article-body{font-size:15px}}
+
+/* Presence fixes Dec 9, 2026: proof bar, sticky mobile call/text bar */
+.proof-bar{background:#1c2728;color:#e8e2d4;border-bottom:1px solid #2c3a3b}
+.proof-bar-inner{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:9px 0;font-size:11px;font-weight:700;letter-spacing:.04em}
+.proof-bar-inner span{white-space:nowrap}
+.proof-stars{color:#e5ca98;white-space:nowrap}
+.proof-stars:hover{color:#fff;text-decoration:underline}
+.sticky-callbar{display:none}
+@media(max-width:820px){
+  body{padding-bottom:calc(58px + env(safe-area-inset-bottom))}
+  .sticky-callbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;padding-bottom:env(safe-area-inset-bottom);background:#151e20;box-shadow:0 -4px 24px rgba(0,0,0,.28)}
+  .sticky-callbar a{flex:1;display:flex;align-items:center;justify-content:center;min-height:58px;font-size:14px;font-weight:800;letter-spacing:.03em;text-align:center}
+  .sticky-call{background:#d4b17a;color:#202728}
+  .sticky-text{background:#1c2728;color:#f1e8d5}
+  .sticky-callbar a:active{filter:brightness(1.12)}
+  .proof-bar-inner{gap:4px 14px;font-size:10.5px;padding:8px 0}
+}
+.project-detail-media figcaption{font-size:12px;color:var(--sub);margin-top:10px;letter-spacing:.02em}

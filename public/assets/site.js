@@ -4,6 +4,8 @@ menu?.addEventListener('click',()=>{const isOpen=nav.classList.toggle('show');me
 // Send the estimate only after the owner supplies a valid Formspree form ID.
 // On failure, retain visitor details and offer direct contact rather than reporting success.
 const form=document.getElementById('quote-form');
+// Prefill project type from service-page links like /contact/?service=Legal+basement+suite
+try{const svc=new URLSearchParams(location.search).get('service');const sel=form?.querySelector('select[name="project_type"]');if(svc&&sel){for(const o of sel.options){if(o.text.toLowerCase()===svc.toLowerCase()){sel.value=o.value||o.text;break;}}}}catch(e){}
 if(form && form.dataset.ready === 'true') {
   const button=document.getElementById('quote-submit');
   const status=document.getElementById('quote-status');
@@ -12,6 +14,7 @@ if(form && form.dataset.ready === 'true') {
     event.preventDefault();
     if(sending || !form.reportValidity()) return;
     sending=true;
+    if(typeof gtag==='function')gtag('event','form_submit',{method:'contact_form',page_path:location.pathname});
     button.disabled=true;
     button.textContent='Sending your inquiry…';
     status.textContent='Sending your inquiry…';
@@ -26,7 +29,10 @@ if(form && form.dataset.ready === 'true') {
         if(response.status===429) throw new Error('too_many_requests');
         throw new Error('submission_failed');
       }
-      // Formspree accepted the request; submission delivery is verified later in the dashboard.
+      // Formspree accepted the request. Flag the thank-you page to fire the
+      // GA4 generate_lead key event exactly once (no redirect race, no
+      // counting direct thank-you visits as leads).
+      try{sessionStorage.setItem('gw_lead_pending','1');}catch(e){}
       window.location.assign('/thank-you/');
     } catch(err) {
       status.classList.add('error');

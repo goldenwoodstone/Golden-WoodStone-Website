@@ -160,7 +160,7 @@ const privacyBody=`<section class="simple-hero"><div class="wrap"><span class="k
 <h2>Contact us about privacy</h2>
 <p>Email <a href="mailto:${esc(data.email)}">${esc(data.email)}</a> or call <a href="tel:+1${tel}">${esc(data.phone)}</a>. Tell us it is a privacy question and we will get back to you.</p>
 </div></div></section>`;
-write('privacy/index.html',page('Privacy Policy','How Golden WoodStone in London, Ontario handles contact-form details and Google Analytics data under PIPEDA.',privacyBody,'/privacy/'));
+write('privacy/index.html',page('Privacy Policy','How Golden WoodStone in London, Ontario handles contact-form details and Google Analytics data under PIPEDA.',privacyBody,'/privacy/').replace('<meta name="robots" content="index,follow">','<meta name="robots" content="noindex,follow">'));
 // Branded 404 (Cloudflare Pages serves /404.html with a real 404 status).
 const notFoundBody=`<section class="simple-hero"><div class="wrap"><span class="kicker light-kicker">PAGE NOT FOUND</span><h1>That page isn't here.</h1><p>The link may be old, or the page may have moved. The work hasn't — here's where to go next.</p><p><a class="button button-gold" href="/">Return to Homepage &rarr;</a> <a class="button button-gold" href="tel:+1${tel}">Call ${esc(data.phone)}</a></p></div></section>
 <section class="section"><div class="wrap"><span class="kicker">POPULAR PAGES</span><h2>Start with these.</h2><div class="details-grid">
@@ -174,7 +174,20 @@ const notFoundBody=`<section class="simple-hero"><div class="wrap"><span class="
 write('404.html',page('Page Not Found','That page is not on the Golden WoodStone website. Browse our London, Ontario renovation services, projects and guides, or call us.',notFoundBody,'/404.html').replace('<meta name="robots" content="index,follow">','<meta name="robots" content="noindex,nofollow">').replace(`<link rel="canonical" href="${url}/404.html">`,''));
 
 buildServicePages({page,write,img,esc,projects,projectGrid,data,tel,url});
-const paths=['/','/legal-basement-suites-london-ontario/','/restaurant-construction-renovation-london-ontario/','/salt-cave-construction-ontario/','/framing-london-ontario/','/residential/','/commercial/','/specialty/','/flooring-installation-london-ontario/','/kitchen-renovation-london-ontario/','/washroom-renovation-london-ontario/','/interior-demolition-london-ontario/','/tile-installation-london-ontario/','/painting-london-ontario/','/carpentry-london-ontario/','/basement-renovations-london-ontario/','/vinyl-plank-flooring-london-ontario/','/drywall-london-ontario/','/projects/','/about/','/contact/','/privacy/',...projects.map(p=>`/projects/${p.slug}/`),'/articles/',...articles.map(a=>`/articles/${a.slug}/`)];
+const paths=['/','/legal-basement-suites-london-ontario/','/restaurant-construction-renovation-london-ontario/','/salt-cave-construction-ontario/','/framing-london-ontario/','/residential/','/commercial/','/specialty/','/flooring-installation-london-ontario/','/kitchen-renovation-london-ontario/','/washroom-renovation-london-ontario/','/interior-demolition-london-ontario/','/tile-installation-london-ontario/','/painting-london-ontario/','/carpentry-london-ontario/','/basement-renovations-london-ontario/','/vinyl-plank-flooring-london-ontario/','/drywall-london-ontario/','/projects/','/about/','/contact/',...projects.map(p=>`/projects/${p.slug}/`),'/articles/',...articles.map(a=>`/articles/${a.slug}/`)];
+// Sitemap guard (Dec 11, 2026): the hand-listed paths above must exactly
+// match the indexable pages actually built into dist (noindex pages such as
+// /privacy/, /thank-you/ and 404.html excluded). Fail the build on any drift
+// so a new page can never ship missing from the sitemap again.
+const builtIndexable=[];
+if(data.allow_indexing){
+  const walk=(dir)=>{for(const e of fs.readdirSync(dir,{withFileTypes:true})){const p=path.join(dir,e.name);if(e.isDirectory())walk(p);else if(e.name.endsWith('.html')){const rel=path.relative(out,p).split(path.sep).join('/');if(/<meta name="robots" content="noindex/.test(fs.readFileSync(p,'utf8')))continue;builtIndexable.push(rel==='index.html'?'/':'/'+rel.replace(/index\.html$/,''));}}};
+  walk(out);
+  const missing=builtIndexable.filter(p=>!paths.includes(p));
+  const extra=paths.filter(p=>!builtIndexable.includes(p));
+  const dupes=[...new Set(paths.filter((p,i)=>paths.indexOf(p)!==i))];
+  if(missing.length||extra.length||dupes.length)throw new Error(`Sitemap mismatch — built but not in sitemap: ${missing.join(', ')||'none'}; in sitemap but not built/indexable: ${extra.join(', ')||'none'}; duplicates: ${dupes.join(', ')||'none'}`);
+}
 write('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${paths.map(p=>`<url><loc>${url+p}</loc></url>`).join('')}</urlset>`);
 fs.writeFileSync(path.join(out,'robots.txt'),data.allow_indexing?`User-agent: *\nAllow: /\nSitemap: ${url}/sitemap.xml\n`:'User-agent: *\nDisallow: /\n');
-console.log('Built',paths.length,'pages into dist');
+console.log('Built',paths.length,'sitemap URLs /',builtIndexable.length,'indexable pages into dist');

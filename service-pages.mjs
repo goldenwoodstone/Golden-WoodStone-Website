@@ -18,6 +18,7 @@ export function buildServicePages({ page, write, img, esc, projects, projectGrid
     ['Tile Installation', '/tile-installation-london-ontario/'],
     ['Painting', '/painting-london-ontario/'],
     ['Carpentry', '/carpentry-london-ontario/'],
+    ['Framing', '/framing-london-ontario/'],
     ['Drywall', '/drywall-london-ontario/'],
     ['Residential Renovations', '/residential/'],
     ['Commercial Construction', '/commercial/'],
@@ -43,13 +44,14 @@ export function buildServicePages({ page, write, img, esc, projects, projectGrid
       : '';
     const faqSchema = `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) })}</script>`;
     const serviceSchema = `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Service', name: p.serviceName, serviceType: p.serviceType, description: p.desc, provider: { '@type': 'GeneralContractor', name: data.company, telephone: '+1' + tel, email: data.email, url }, areaServed: p.areaServed, url: url + '/' + p.slug + '/' })}</script>`;
-    const body = `<section class="sub-hero"><div class="wrap sub-hero-grid"><div><span class="kicker light-kicker">${esc(p.strap)}</span><h1>${esc(p.title)}</h1><p>${esc(p.summary)}</p><a class="button button-gold" href="/contact/">Request an Estimate &rarr;</a> <a class="button button-gold" href="tel:+1${tel}">Call ${esc(data.phone)}</a></div><div class="sub-photo">${img(p.hero, p.heroAlt, '', 'eager')}</div></div></section>`
+    const body = `<section class="sub-hero"><div class="wrap sub-hero-grid"><div><span class="kicker light-kicker">${esc(p.strap)}</span><h1>${esc(p.title)}</h1><p>${esc(p.summary)}</p><a class="button button-gold" href="/contact/">Request an Estimate &rarr;</a> <a class="button button-gold" href="tel:+1${tel}">Call ${esc(data.phone)}</a><p><strong>Insured · WSIB on request · 1-year warranty · Permits filed · ★5.0 on Google</strong></p></div><div class="sub-photo">${img(p.hero, p.heroAlt, '', 'eager')}</div></div></section>`
       + `<section class="section"><div class="wrap"><div class="section-top"><div><span class="kicker">WHAT WE CAN HELP WITH</span><h2>${esc(p.detailsH2)}</h2></div></div><div class="details-grid">${detailsHtml}</div></div></section>`
       + `<section class="section cream"><div class="wrap"><span class="kicker">HOW IT WORKS</span><h2>${esc(p.processH2)}</h2><p>${esc(p.process)}</p><p>${esc(p.trustText)}</p><p>${esc(p.areaText)}</p>${p.guideHtml || ''}</div></section>`
       + galleryHtml
       + `<section class="section"><div class="wrap"><div class="section-top"><div><span class="kicker">COMMON QUESTIONS</span><h2>${esc(p.faqH2)}</h2></div></div><div class="details-grid">${faqHtml}</div></div></section>`
       + projectsHtml
       + relatedHtml
+      + `<section class="section"><div class="wrap"><span class="kicker">AREAS WE SERVE</span><h2>London neighbourhoods we work in.</h2><p>Byron, Oakridge, Westmount, Lambeth, Hyde Park, Wortley Village, Old South, Old East Village, Masonville, Sunningdale, White Oaks, Summerside and all of London, Ontario — plus surrounding Southwestern Ontario communities for the right project. Free in-person estimates: call ${esc(data.phone)}.</p></div></section>`
       + `<section class="section"><div class="wrap"><span class="kicker">MORE SERVICES IN LONDON</span><h2>Other work we do.</h2><p>${crossLinks}</p></div></section>`;
     write(p.slug + '/index.html', page(p.title, p.desc, body, '/' + p.slug + '/', faqSchema + serviceSchema, p.hero));
   }
@@ -228,6 +230,46 @@ export function buildServicePages({ page, write, img, esc, projects, projectGrid
       { url: '/projects/himalayan-salt-cave/', label: 'Himalayan Salt Cave Project', desc: 'The finished cave: illuminated salt walls and sculpted ceiling.' },
       { url: '/specialty/', label: 'Specialty Projects in London', desc: 'Spa interiors, custom ceilings and distinctive finishes.' },
       { url: '/commercial/', label: 'Commercial Construction in London', desc: 'The commercial build-out work a salt cave usually sits inside.' },
+    ],
+  });
+
+  render({
+    slug: 'framing-london-ontario',
+    title: 'Framing in London, Ontario',
+    strap: 'FRAMING & CARPENTRY · LONDON, ONTARIO',
+    summary: 'Interior framing done straight, plumb and ready for drywall — basement partitions, legal suite layouts, bulkheads, closets and door openings. The photo is real framing from a legal basement apartment we built in London. We handle it from A to Z.',
+    desc: 'Interior framing in London, Ontario — basement partitions, legal suites, bulkheads and door openings, ready for drywall. Insured, 1-year warranty. Call 226-504-0206.',
+    hero: '/assets/images/services/legal-suite-framing-london.webp',
+    heroAlt: 'Interior partition framing in a legal basement apartment built by Golden WoodStone in London, Ontario',
+    serviceName: 'Framing', serviceType: 'Interior framing and carpentry', areaServed: 'London, Ontario and surrounding areas',
+    detailsH2: 'Framing that makes the finish easy.',
+    details: [
+      ['Basement Framing','Partitions laid out around beams, ducts and drains — bedrooms, bathrooms, rec rooms and storage, framed straight and ready for rough-ins and drywall.'],
+      ['Legal Suite Framing','Suite layouts framed for permits and inspections: bedroom, kitchen, bathroom and entrance planned as one legal unit, not patched together after.'],
+      ['Bulkheads & Ceilings','Bulkheads around ducts and beams, dropped sections and ceiling framing that gives drywall a flat, clean surface.'],
+      ['Door Openings & Closets','New door openings, closets and partition changes in renovations — framed, levelled and ready for doors and trim.'],
+      ['Commercial Partitions','Interior partitions for stores, offices and restaurants as part of a full commercial renovation.'],
+      ['Framing to Finish','Same crew carries it through drywall, flooring, tile and paint — no gap between trades.'],
+    ],
+    processH2: 'How a framing job runs.',
+    process: 'Free in-person estimate first — we measure the space, check beams, ducts, drains and ceiling height, and lay the walls out with you. Then framing goes up straight and plumb, with blocking where cabinets, grab bars or fixtures will land. Rough-ins and inspections happen in the right order where permits apply, then drywall and finishes follow with the same crew.',
+    trustText: 'Golden WoodStone is insured, WSIB documentation is available on request, and our work is backed by a 1-year warranty. For our jobs in London we file City of London permit applications and book inspections where the work needs them. Structural changes are identified up front and handled with the proper engineering and permits — never guessed.',
+    areaText: 'Framing across London — basements in Byron, Lambeth, Hyde Park, White Oaks and Summerside, character homes in Wortley Village and Old South, rentals and legal suites city-wide.',
+    galleryH2: 'Real framing, real job.',
+    gallery: [['/assets/images/services/legal-suite-framing-london.webp','Partition framing during a legal basement apartment build in London, Ontario','During the build: partitions framed around the beam and services in a legal London basement apartment.']],
+    projects: ['legal-basement-apartment-london'],
+    faqH2: 'Framing questions, answered straight.',
+    faqs: [
+      ['Do you frame basements and legal suites?','Yes — basement finishing is a specialty, and legal suites are framed as part of the full permitted build: layout, egress, bathroom, kitchenette and finishes from A to Z.'],
+      ['Is the estimate free?','Yes. Estimates are free and in person in London — we come look at the space, measure, and give a straight written quote. Call 226-504-0206.'],
+      ['Can you carry the job past framing?','Yes. Drywall, flooring, tile, painting, kitchens and washrooms are all in-house services, so framing hands straight into finishing with one contractor.'],
+      ['What about load-bearing walls?','We identify them up front. Structural changes need proper engineering and permits — we plan that before work starts, never after walls are open.'],
+    ],
+    related: [
+      { url: '/legal-basement-suites-london-ontario/', label: 'Legal Basement Suites in London', desc: 'Legal apartment transformation. We handle it from A to Z.' },
+      { url: '/basement-renovations-london-ontario/', label: 'Basement Renovations in London', desc: 'Full basement finishing, framing to paint.' },
+      { url: '/drywall-london-ontario/', label: 'Drywall in London', desc: 'The finish layer that goes on straight framing.' },
+      { url: '/carpentry-london-ontario/', label: 'Carpentry in London', desc: 'Trim, doors and finish carpentry.' },
     ],
   });
 }
